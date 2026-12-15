@@ -1,0 +1,38 @@
+# Sala de lectura
+
+Una sala para leer y estudiar tus libros y documentos con ambientes ilustrados, luz cálida y música generativa.
+
+- **Formatos:** PDF, EPUB (sin DRM), DOCX, ODT, TXT, Markdown, HTML, RTF, FB2, CBZ e imágenes.
+- **Ambientes:** biblioteca, sala de estudio, junto a la hoguera, tarde de vinilo, bajo el árbol, lofi room, café bar y noche estrellada.
+- **Modos:** libro en atril, libro abierto, hoja, lector digital y desplazamiento continuo; zoom con botones, teclado o Ctrl + rueda.
+- **Sonido:** piano clásico, lofi, jazz de vinilo, ambiental o tu propia música, más sonido ambiente (lluvia, hoguera, bosque, café…).
+- **Estudio:** temporizador tipo Pomodoro, marcadores, índice y progreso guardado por libro.
+
+Todo funciona en el navegador. Los archivos se guardan en IndexedDB del propio navegador y no se suben a ningún servidor.
+
+## Dónde está
+
+- **Web:** https://youniverseslab.github.io/saladelectura
+- **Repositorio:** https://github.com/youniverseslab/saladelectura (rama `main`; GitHub Pages la sirve desde la raíz). Para publicar un cambio basta con subirlo a `main`: en uno o dos minutos está en la web.
+- Forma parte de **YOUNIVERSES Lab** y comparte dirección con las demás apps del Lab, así que también comparte el almacenamiento del navegador. Sus datos usan nombres propios (la base `sala-lectura`) y entran en la copia de seguridad de https://youniverseslab.github.io/copia.
+- **Para retomarlo en otro chat:** lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects` (cómo se trabaja en el Lab) y, al terminar, actualiza la ficha de Sala de lectura en PROjects (estado y siguiente paso).
+
+## Fondos fotográficos (opcional)
+
+Los ambientes vienen ilustrados con texturas procedurales. Para un aspecto totalmente fotográfico tienes dos opciones:
+
+1. **Desde la propia web:** Ambiente → «Usar una foto o un vídeo…». Se guarda solo en tu navegador.
+2. **Para todos los visitantes:** crea una carpeta `fondos/` junto a `index.html` y añade fotos con estos nombres (`.jpg`, `.webp` o `.png`):
+
+   `biblioteca` · `estudio` · `hoguera` · `vinilo` · `arbol` · `lofi` · `cafe` · `noche`
+
+   Por ejemplo `fondos/biblioteca.jpg`. Si existe, la web la usa en lugar de la ilustración (con el desenfoque y la luz de la sala). Fotos con licencia libre: [Unsplash](https://unsplash.com) o [Pexels](https://www.pexels.com). Un tamaño de unos 2400 px de ancho y menos de 600 KB va bien.
+
+## Dependencias
+
+No hay build. Las librerías se cargan desde CDN solo cuando hacen falta:
+
+- [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 para PDF
+- [JSZip](https://stuk.github.io/jszip/) 3.10.1 para EPUB, ODT y CBZ
+- [Mammoth](https://github.com/mwilliamson/mammoth.js) 1.8.0 para DOCX
+- Tipografías de Google Fonts (Literata, EB Garamond, Merriweather, Atkinson Hyperlegible, Fraunces, Figtree)
