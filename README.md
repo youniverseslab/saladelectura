@@ -39,9 +39,17 @@ Los ambientes vienen ilustrados con texturas procedurales. Para un aspecto total
 
 ## Dependencias
 
-No hay build. Las librerías se cargan desde CDN solo cuando hacen falta:
+No hay build y, desde el 16/12/2026, no se carga nada de fuera:
 
-- [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 para PDF
-- [JSZip](https://stuk.github.io/jszip/) 3.10.1 para EPUB, ODT y CBZ
-- [Mammoth](https://github.com/mwilliamson/mammoth.js) 1.8.0 para DOCX
-- Tipografías de Google Fonts (Literata, EB Garamond, Merriweather, Atkinson Hyperlegible, Fraunces, Figtree)
+- **Librerías** en `js/lib/`, idénticas a las que se cargaban de cdnjs y jsDelivr. Se cargan solo cuando hacen falta:
+  - [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174, para PDF: `pdf.min.js` y `pdf.worker.min.js`.
+  - [JSZip](https://stuk.github.io/jszip/) 3.10.1, para EPUB, ODT y CBZ.
+  - [Mammoth](https://github.com/mwilliamson/mammoth.js) 1.8.0, para DOCX.
+- **Tipografías** en `fuentes/`, declaradas en `css/fuentes.css`: Literata, EB Garamond, Merriweather, Atkinson Hyperlegible, Fraunces y Figtree.
+  - Son las mismas que servía Google Fonts, con las mismas declaraciones.
+  - Los archivos son idénticos byte a byte. Literata, que Google sirve recortada, se dibuja igual píxel a píxel.
+  - Salen de los paquetes `@fontsource` de npm.
+- **Funciona sin conexión** con `sw.js` (caché `sala-lectura-vN`, que solo borra sus propias copias). Primero intenta la red, así que siempre se ve la última versión.
+  - Al instalarse guarda la sala, las librerías y las tipografías latinas (unos 3,4 MB).
+  - Las tipografías de otros alfabetos y las fotos de `fondos/` se guardan la primera vez que se usan.
+  - **Al añadir o renombrar un archivo, ponlo en la lista de `sw.js` y sube la versión.**

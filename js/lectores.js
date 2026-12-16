@@ -1,6 +1,7 @@
 /* Sala de lectura · lectores de formatos (PDF, EPUB, DOCX, ODT, TXT, Markdown, HTML, RTF, FB2, CBZ, imágenes) */
 /* ---------- lectores de formatos ---------- */
-const LIBS={pdf:['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'],jszip:['https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'],mammoth:['https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js']};
+/* librerías dentro del repositorio (idénticas a las de cdnjs y jsDelivr): PDF.js 3.11.174, JSZip 3.10.1 y Mammoth 1.8.0 */
+const LIBS={pdf:['js/lib/pdf.min.js','js/lib/pdf.worker.min.js'],jszip:['js/lib/jszip.min.js'],mammoth:['js/lib/mammoth.browser.min.js']};
 const loaded={};
 function script(u){return loaded[u]||(loaded[u]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=()=>{delete loaded[u];rej(new Error('No se pudo cargar una librería. ¿Hay conexión a internet?'))};document.head.appendChild(s)}))}
 async function need(k){for(const u of LIBS[k])await script(u)}
