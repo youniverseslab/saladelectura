@@ -1,0 +1,31 @@
+/* Sala de lectura · variables de color, tipografías y escena de fondo */
+/* VOICE: tranquilo, cálido y sin prisa: una habitación para leer
+   IDEA: un libro de verdad apoyado en un atril dentro de un rincón con luz de lámpara
+   PICTURE: escena ilustrada a sangre (biblioteca, hoguera, vinilo…) con el libro en el centro
+   COLOUR and TYPE: maderas, ámbar de lámpara y papel; Fraunces en títulos, Figtree en la interfaz, Literata para leer
+   LAYOUT: escena a pantalla completa, libro centrado, barras de cristal arriba y abajo que se apartan al leer */
+:root{color-scheme:dark;--ui:rgba(24,17,12,.62);--uiB:rgba(255,236,210,.14);--uiT:#f5ebdd;--uiM:#cbbba5;--acc:#e9b866;
+--paper:#f4ecdc;--ink:#2b2118;--muted:#9a8a72;--rf:'Literata',Georgia,serif;--fsz:18px;--lh:1.6;
+--e1:color-mix(in srgb,var(--paper),#6b5030 14%);--e2:color-mix(in srgb,var(--paper),#6b5030 30%);
+--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#120c08;color:var(--uiT);font:15px/1.5 'Figtree',system-ui,sans-serif;overflow:hidden}
+button,select,input,label{font:inherit;color:inherit}
+svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* escena */
+#scene{position:fixed;inset:0;z-index:0;transition:filter .6s}
+#scene .layer{position:absolute;inset:0;transition:opacity 1s ease;filter:blur(var(--dof,2.5px)) saturate(.92) contrast(1.04);transform:scale(1.04)}
+#scene .layer.photo img,#scene .layer.photo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#film{position:fixed;inset:0;z-index:6;pointer-events:none;background-image:var(--t-film);background-size:256px;mix-blend-mode:overlay;opacity:var(--film,.07);animation:film .6s steps(5) infinite}
+@keyframes film{0%{background-position:0 0}20%{background-position:-60px 40px}40%{background-position:80px -30px}60%{background-position:-30px -90px}80%{background-position:110px 70px}100%{background-position:0 0}}
+.scn img,.scn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bgph{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;color:var(--uiM);background:repeating-linear-gradient(45deg,#2a1d14 0 12px,#241810 12px 24px)}
+#scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#warm{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#ffbb6a,#ff7a2a 75%);mix-blend-mode:soft-light;opacity:.3;transition:opacity .4s}
+#vig{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.8));opacity:.55}
+#stand{position:fixed;left:50%;bottom:0;width:130px;height:22vh;transform:translateX(-50%);z-index:1;display:none;background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(255,200,150,.1) 45%,rgba(0,0,0,.55)),var(--t-woodv);background-size:auto,256px 512px;clip-path:polygon(36% 0,64% 0,100% 100%,0 100%)}
+.m-atril #stand{display:block}
+

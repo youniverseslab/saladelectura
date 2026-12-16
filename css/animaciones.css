@@ -1,0 +1,31 @@
+/* Sala de lectura · animaciones de las escenas */
+/* animaciones de escena */
+.mote{animation:mote 14s linear infinite}
+@keyframes mote{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}85%{opacity:.6}100%{transform:translate(var(--dx),-140px);opacity:0}}
+.glow{animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{0%{opacity:.72}40%{opacity:1}70%{opacity:.84}100%{opacity:.95}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flame .8s ease-in-out infinite alternate}
+@keyframes flame{0%{transform:scale(1,1) skewX(0deg)}33%{transform:scale(.94,1.07) skewX(2.5deg)}66%{transform:scale(1.03,.95) skewX(-2deg)}100%{transform:scale(.97,1.04) skewX(1deg)}}
+.spark{animation:spark 3.2s linear infinite}
+@keyframes spark{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-340px);opacity:0}}
+.spin{animation:spin 1.8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.leaf{animation:leaf 13s linear infinite}
+@keyframes leaf{0%{transform:translate(0,-80px) rotate(0);opacity:0}8%,92%{opacity:1}100%{transform:translate(var(--dx),1000px) rotate(620deg);opacity:0}}
+.rain{animation:rain 1.1s linear infinite}
+@keyframes rain{to{transform:translateY(900px)}}
+.tw{animation:tw 3.4s ease-in-out infinite alternate}
+@keyframes tw{0%{opacity:.25}100%{opacity:1}}
+.steam{animation:steam 4.5s ease-in-out infinite}
+@keyframes steam{0%{transform:translateY(8px);opacity:0}40%{opacity:.55}100%{transform:translateY(-46px);opacity:0}}
+.bok{animation:bok 16s ease-in-out infinite alternate}
+@keyframes bok{to{transform:translate(var(--dx),-24px)}}
+.swing{animation:swing 7s ease-in-out infinite alternate}
+@keyframes swing{0%{transform:rotate(-1.2deg)}100%{transform:rotate(1.2deg)}}
+.shoot{animation:shoot 11s ease-in infinite}
+@keyframes shoot{0%,88%{transform:translate(0,0);opacity:0}90%{opacity:1}100%{transform:translate(-420px,180px);opacity:0}}
+.ff{animation:ff 7s ease-in-out infinite alternate}
+@keyframes ff{0%{transform:translate(0,0);opacity:.1}50%{opacity:1}100%{transform:translate(var(--dx),-40px);opacity:.2}}
+.neon{animation:neon 6s infinite}
+@keyframes neon{0%,92%,94%,97%,100%{opacity:1}93%{opacity:.4}96%{opacity:.6}}
+@media (prefers-reduced-motion:reduce){#scene *,#busy i,#film{animation:none!important}#tilt{transition:none}}

@@ -17,6 +17,15 @@ Todo funciona en el navegador. Los archivos se guardan en IndexedDB del propio n
 - Forma parte de **YOUNIVERSES Lab** y comparte dirección con las demás apps del Lab, así que también comparte el almacenamiento del navegador. Sus datos usan nombres propios (la base `sala-lectura`) y entran en la copia de seguridad de https://youniverseslab.github.io/copia.
 - **Para retomarlo en otro chat:** lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects` (cómo se trabaja en el Lab) y, al terminar, actualiza la ficha de Sala de lectura en PROjects (estado y siguiente paso).
 
+## Cómo está organizado el código
+
+Separado en archivos el 16/12/2026 sin cambiar nada de cómo se ve ni de cómo funciona (antes todo estaba en `index.html`).
+
+- `index.html`: la estructura de la sala, los iconos y el libro de bienvenida.
+- `css/`: `base` (colores, tipografías y escena), `libro` (escenario, libro y tipografía de lectura), `interfaz` (barras, paneles y capas) y `animaciones`, en ese orden.
+- `js/`: un archivo por función, que se cargan en este orden: `utilidades` (también los ajustes guardados), `interfaz`, `escenas`, `texturas`, `audio`, `base-datos`, `lectores` (un lector por formato), `motor` (páginas, modos y progreso), `estanteria`, `paneles`, `temporizador`, `eventos` e `inicio`.
+- Son scripts normales que comparten las variables, no módulos `import`/`export`: así se sigue abriendo con doble clic en `index.html`, sin servidor. **El orden importa:** `inicio.js` va siempre el último, porque arranca la sala y pone en marcha lo que va por detrás (el reloj del temporizador, el fondo propio y el último libro). Un archivo nuevo se añade antes de `inicio.js`.
+
 ## Fondos fotográficos (opcional)
 
 Los ambientes vienen ilustrados con texturas procedurales. Para un aspecto totalmente fotográfico tienes dos opciones:

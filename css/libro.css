@@ -1,0 +1,62 @@
+/* Sala de lectura · escenario, libro y tipografía de lectura */
+/* escenario y libro */
+#stage{position:fixed;inset:0;z-index:2;overflow:auto;display:flex;padding:78px 20px 88px;scrollbar-width:thin;scrollbar-color:rgba(255,230,200,.25) transparent}
+#desk{margin:auto;perspective:1900px;padding:30px 50px 60px}
+#tilt{transition:transform .5s ease}
+.m-atril #tilt{transform:rotateX(11deg);transform-origin:50% 100%}
+#book{position:relative;width:var(--bw,800px);height:var(--ph,600px);user-select:text}
+#book>.lectern,#book>.cover,#book>.bezel,#book>.ledge{position:absolute;display:none;pointer-events:none}
+.m-atril #book>.lectern{display:block;inset:-24px -44px -40px;z-index:-2;border-radius:10px;background:linear-gradient(180deg,rgba(255,200,150,.14),rgba(0,0,0,.1) 40%,rgba(0,0,0,.45)),var(--t-woodv);background-size:auto,512px;box-shadow:0 50px 90px -20px rgba(0,0,0,.85),inset 0 2px 0 rgba(255,220,180,.22)}
+.m-atril #book>.ledge{display:block;left:-56px;right:-56px;bottom:-30px;height:34px;z-index:3;border-radius:6px;background:linear-gradient(rgba(255,215,175,.22),rgba(0,0,0,.15) 30%,rgba(0,0,0,.55)),var(--t-wood);background-size:auto,512px;box-shadow:0 14px 24px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,220,180,.25)}
+.m-atril #book>.cover,.m-libro #book>.cover{display:block;inset:-8px -11px -10px;z-index:-1;border-radius:6px;background:linear-gradient(135deg,rgba(150,60,40,.3),rgba(20,6,4,.55)),var(--t-leather);background-size:auto,192px;box-shadow:0 30px 60px -18px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,200,160,.14),inset 0 0 0 5px rgba(0,0,0,.25),inset 0 0 0 6px rgba(212,172,98,.32)}
+.m-ereader #book>.bezel{display:block;inset:-22px -20px -60px;z-index:-1;border-radius:30px;background:linear-gradient(160deg,#3a3a3e,#1a1a1c);box-shadow:0 30px 60px -10px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.12)}
+.m-ereader #book>.bezel::after{content:'';position:absolute;left:50%;bottom:24px;width:70px;height:6px;border-radius:3px;background:#4a4a4e;transform:translateX(-50%)}
+.sheet{position:absolute;top:0;width:var(--pw);height:100%;background-color:var(--paper);background-image:var(--grain);background-size:512px;overflow:hidden}
+.sheet::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px rgba(90,60,30,.13)}
+.spaper{background-size:512px}
+.sheet.l{left:0}.sheet.r{left:var(--pw)}
+.single .sheet.r,.single #hR,.single #fR{display:none}
+.spread .sheet.l{border-radius:3px 0 0 3px;background-image:linear-gradient(to left,rgba(60,40,20,.24),rgba(60,40,20,.07) 4%,transparent 13%),var(--grain);box-shadow:-1px 1px 0 var(--e1),-2px 2px 0 var(--e2),-3px 3px 0 var(--e1),-4px 4px 0 var(--e2)}
+.spread .sheet.r{border-radius:0 3px 3px 0;background-image:linear-gradient(to right,rgba(60,40,20,.26),rgba(60,40,20,.08) 4%,transparent 13%),var(--grain);box-shadow:1px 1px 0 var(--e1),2px 2px 0 var(--e2),3px 3px 0 var(--e1),4px 4px 0 var(--e2)}
+.single .sheet.l{border-radius:3px;box-shadow:1px 1px 0 var(--e1),2px 2px 0 var(--e2),0 24px 50px -10px rgba(0,0,0,.6)}
+.m-ereader .sheet{border-radius:4px!important;box-shadow:none!important;background-image:none!important}
+.fx{position:absolute;inset:0;display:grid;place-items:center;padding:4px}
+.m-hoja .fx,.m-ereader .fx{padding:0}
+.fx canvas,.fx img{display:block;max-width:100%;max-height:100%;box-shadow:0 0 0 1px rgba(0,0,0,.04)}
+#vp{position:absolute;overflow:hidden}
+#flow{position:relative;column-fill:auto}
+.head,.folio{position:absolute;width:var(--pw);text-align:center;color:var(--muted);font-size:12px;padding:0 12%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.head{top:3.4%;font-family:var(--rf);font-style:italic}
+.folio{bottom:3.2%;font-variant-numeric:tabular-nums}
+#hL,#fL{left:0}#hR,#fR{left:var(--pw)}
+.is-fixed .head,.is-fixed .folio,.is-fixed #vp,.is-flow .fx{display:none}
+.is-pdf.pp-noche canvas{filter:invert(.9) hue-rotate(180deg)}
+.is-pdf.pp-sepia canvas{filter:sepia(.35) saturate(.9)}
+#scroller{display:none;margin:0 auto;position:relative}
+.m-scroll #desk,.m-scroll #stand{display:none}
+.m-scroll #scroller{display:block}
+.spage{position:relative;display:grid;place-items:center;margin:0 auto 18px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.spage canvas,.spage img{display:block;max-width:100%;max-height:100%}
+.spaper{background-color:var(--paper);background-image:var(--grain);padding:clamp(24px,7%,72px) clamp(20px,8%,80px);border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.55);margin:0 auto}
+
+/* tipografía de lectura */
+.txt{font-family:var(--rf);font-size:var(--fsz);line-height:var(--lh);color:var(--ink);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word;text-align:left}
+.txt.j{text-align:justify}
+.txt p{margin:0}.txt p+p{text-indent:1.5em}
+.txt h1,.txt h2,.txt h3,.txt h4{font-family:'Fraunces',var(--rf);font-weight:600;line-height:1.15;text-align:left;margin:1.1em 0 .6em;break-after:avoid;hyphens:manual;text-wrap:balance}
+.txt h1{font-size:1.75em}.txt h2{font-size:1.4em}.txt h3{font-size:1.12em}.txt h4{font-size:1em}
+.txt>:first-child,.txt .ch>:first-child{margin-top:0}
+.txt .ch,.txt .brk{break-before:column}
+.txt .ch:first-child{break-before:auto}
+.txt h1+p::first-letter{float:left;font-family:'Fraunces',serif;font-size:3.3em;line-height:.85;padding:.07em .08em 0 0;color:color-mix(in srgb,var(--ink),#8a3b23 35%)}
+.txt h1+p,.txt h2+p,.txt h3+p{text-indent:0}
+.txt img,.txt svg{display:block;max-width:100%;max-height:calc(var(--chh,80vh) - 1.5em);height:auto;margin:.8em auto;break-inside:avoid;object-fit:contain}
+.txt blockquote{margin:.8em 1.2em;font-style:italic}
+.txt ul,.txt ol{padding-left:1.3em;margin:.5em 0}.txt li{margin:.25em 0}
+.txt pre{white-space:pre-wrap;font-size:.84em;background:rgba(0,0,0,.05);padding:.6em;border-radius:4px}
+.txt table{border-collapse:collapse;font-size:.86em;margin:.6em 0;break-inside:avoid;width:100%}
+.txt td,.txt th{border-bottom:1px solid color-mix(in srgb,var(--ink),transparent 80%);padding:.3em .4em;text-align:left;vertical-align:top}
+.txt a{color:inherit;text-decoration-color:color-mix(in srgb,var(--ink),transparent 60%)}
+.txt .verse{text-indent:0;margin-left:1.5em}
+.txt hr{border:0;height:1.5em;text-align:center}.txt hr::after{content:'⁂';color:var(--muted)}
+
