@@ -53,3 +53,7 @@ No hay build y, desde el 16/12/2026, no se carga nada de fuera:
   - Al instalarse guarda la sala, las librerías y las tipografías latinas (unos 3,4 MB).
   - Las tipografías de otros alfabetos y las fotos de `fondos/` se guardan la primera vez que se usan.
   - **Al añadir o renombrar un archivo, ponlo en la lista de `sw.js` y sube la versión.**
+
+## Comprobación automática
+
+En cada subida, GitHub ejecuta `node scripts/comprobar.mjs` (`.github/workflows/comprobar.yml`). Revisa que el JavaScript no tenga errores de sintaxis (también el de dentro de los HTML), que los JSON se puedan leer y que existan los archivos a los que apuntan los HTML, los CSS, el manifest y la lista del service worker. Si algo falla, la subida sale con una ✗ roja y llega un correo. Se puede lanzar a mano antes de subir. Es el mismo script en todas las apps del Lab que lo usan.
