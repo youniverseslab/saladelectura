@@ -15,7 +15,7 @@ Todo funciona en el navegador. Los archivos se guardan en IndexedDB del propio n
 - **Web:** https://youniverseslab.github.io/saladelectura
 - **Repositorio:** https://github.com/youniverseslab/saladelectura (rama `main`; GitHub Pages la sirve desde la raíz). Para publicar un cambio basta con subirlo a `main`: en uno o dos minutos está en la web.
 - Forma parte de **YOUNIVERSES Lab** y comparte dirección con las demás apps del Lab, así que también comparte el almacenamiento del navegador. Sus datos usan nombres propios (la base `sala-lectura`) y entran en la copia de seguridad de https://youniverseslab.github.io/copia.
-- **Para retomarlo en otro chat:** lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects` (cómo se trabaja en el Lab) y, al terminar, actualiza la ficha de Sala de lectura en PROjects (estado y siguiente paso).
+- **Para retomarlo en otro chat:** lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects-datos` (cómo se trabaja en el Lab) y, al terminar, actualiza la ficha de Sala de lectura en PROjects (estado y siguiente paso).
 
 ## Cómo está organizado el código
 
